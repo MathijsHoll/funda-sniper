@@ -43,3 +43,4 @@ jobs:
           git add seen_ids.json
           git diff --cached --quiet || git commit -m "Update seen listings state [skip ci]"
           git push
+
