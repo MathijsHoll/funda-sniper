@@ -24,7 +24,7 @@ def main() -> int:
 
     try:
         with browser_page() as page:
-            listings = fetch_listing_ids(page, config.funda_search_url)
+            listings = fetch_listing_ids(page, config.funda_search_url, already_seen=set(state["seen"]))
             print(f"Found {len(listings)} listings on search page(s)")
 
             candidates = [l for l in listings if not is_seen(state, l["id"])]

@@ -22,9 +22,15 @@ def is_blocked(html: str) -> bool:
 
 
 def accept_cookies(page) -> None:
+    # The consent cookie persists for the rest of the browser session, so the banner
+    # never reappears after the first page. Attempting the click again on every later
+    # navigation would otherwise burn a full timeout waiting for a button that's gone.
+    if getattr(page, "_cookies_handled", False):
+        return
+    page._cookies_handled = True
     try:
-        page.get_by_role("button", name=COOKIE_ACCEPT_NAME).click(timeout=4000)
-        page.wait_for_timeout(500)
+        page.get_by_role("button", name=COOKIE_ACCEPT_NAME).click(timeout=3000)
+        page.wait_for_timeout(400)
     except Exception:
         pass
 
